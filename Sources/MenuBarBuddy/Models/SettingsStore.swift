@@ -15,13 +15,14 @@ class SettingsStore: ObservableObject {
         didSet { defaults.set(pushMultiplier, forKey: pushMultiplierKey) }
     }
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private let emojiKey = "MenuBarBuddy.selectedEmoji"
     private let startEmojiKey = "MenuBarBuddy.startEmoji"
     private let pushMultiplierKey = "MenuBarBuddy.pushMultiplier"
 
-    init() {
-        Self.migrateFromOldBundleID(into: defaults)
+    init(defaults: UserDefaults = .standard, migrateLegacySettings: Bool = true) {
+        self.defaults = defaults
+        if migrateLegacySettings { Self.migrateFromOldBundleID(into: defaults) }
         self.selectedEmoji = defaults.string(forKey: emojiKey) ?? "📁"
         self.startEmoji = defaults.string(forKey: startEmojiKey) ?? "☰"
         self.pushMultiplier = defaults.double(forKey: pushMultiplierKey)
@@ -32,11 +33,15 @@ class SettingsStore: ObservableObject {
     // dies violently while a status item is being manipulated, orphaning all
     // of its items on every launch after that. The escape is a new bundle ID
     // (v2 -> app -> v3 -> v4 -> ...; the app can bump itself, see
-    // AppDelegate.performSelfRepair), so derive the list of previous domains
+    // the self-repair routine), so derive the list of previous domains
     // from the current ID and copy the user's settings forward.
     static var previousBundleIDs: [String] {
+        previousBundleIDs(for: Bundle.main.bundleIdentifier)
+    }
+
+    static func previousBundleIDs(for bundleID: String?) -> [String] {
         var domains: [String] = []
-        if let id = Bundle.main.bundleIdentifier,
+        if let id = bundleID,
            let range = id.range(of: #"\.v(\d+)$"#, options: .regularExpression),
            let n = Int(id[range].dropFirst(2)), n > 3 {
             domains = stride(from: n - 1, through: 3, by: -1).map { "com.menubarbuddy.v\($0)" }

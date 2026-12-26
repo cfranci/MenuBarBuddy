@@ -1,0 +1,76 @@
+# REQUIREMENTS — MenuBarBuddy
+
+- **Question 1 — MVP?** yes (existing repo, formalized as MVP-style; Step 0 = refactor path). Repo name does not end in `-mvp`: see Open questions.
+- **Tier:** MVP / prototype
+- **Project type:** Mac app
+- **Branch rule:** MVP = through `dev`, skip `testing`, then CF chooses `dev` or `main`. Nothing is pushed until CF chooses.
+- **Goal:** Menu bar organizer that collapses/hides status items behind a toggle, with settings that survive bundle-ID rotation.
+- **YouTrack prefix:** CBAR
+- **Platforms:** macOS 14+
+- **Stack:** Swift 5.9 / AppKit + SwiftUI, SwiftPM, ObjC shim (ExceptionShield), HotKey
+- **Repos:** MenuBarBuddy (single repo)
+
+## Account manifest
+
+Names only. No secrets.
+
+| Service | Account / org / project | Notes |
+|---|---|---|
+| GitHub | cfranci/MenuBarBuddy | |
+| Domain / Cloudflare | TBD | Product site, CBAR-9 |
+| Database | none | |
+| Hosting | TBD | Cloudflare Pages planned |
+| Email | TBD | |
+| Payments | TBD | See docs/LICENSING-PAYMENTS.md |
+| Auth | none | |
+| Analytics | none | |
+
+## Roles
+
+- User: installs the app, picks emoji/separators, collapses and expands menu bar groups.
+
+## Use cases
+
+### UC-1 Collapse and expand menu bar items
+- **Actor:** User
+- **Flow:** Click the toggle item; items in the group hide or show.
+- **Edge cases:** Status item length above the system cap (macOS 26 throws NSException); handled by ExceptionShield.
+
+### UC-2 Keep settings across bundle-ID changes
+- **Actor:** App (self-repair)
+- **Flow:** App bumps its bundle ID (`.vN` to `.vN+1`) and copies prior settings forward.
+- **Edge cases:** First install with no prior domain; user already has a value.
+
+## Non-goals
+
+- Backend API or OpenAPI contract (native app, no server).
+- Enterprise tier, `testing` branch.
+
+## Integrations
+
+- HotKey (Swift package) for global shortcuts.
+
+## OpenAPI contract
+
+- Stub: none (native Mac app, no backend).
+- Endpoints: none
+
+## Acceptance criteria
+
+One line each (the check hashes the line). Never reuse or renumber an ID; mark `[removed]` or `[superseded:REQ-###]` instead of deleting.
+
+- REQ-001 [active] Given no saved settings When SettingsStore initializes Then selectedEmoji is "📁", startEmoji is "☰" and pushMultiplier is 1
+- REQ-002 [active] Given a saved pushMultiplier below 1 When SettingsStore initializes Then pushMultiplier is clamped to 1
+- REQ-003 [active] Given saved settings When a setting is changed Then the new value is persisted and a new SettingsStore reads it back
+- REQ-004 [active] Given a bundle ID ending in .vN When the next ID is requested Then it ends in .v(N+1) with the same prefix
+- REQ-005 [active] Given a bundle ID with no .vN suffix When the next ID is requested Then it ends in .v5
+- REQ-006 [active] Given a bundle ID of .vN with N above 3 When previous bundle IDs are listed Then they run from v(N-1) down to v3 and end with com.menubarbuddy.app
+- REQ-007 [active] Given any non-production build of the app or an account icon When the icon is rendered or published Then a visible DEV or TEST border frame is overlaid on it, and an unframed icon means production
+- REQ-008 [active] Given the package When swift test runs Then the MenuBarBuddyTests target builds and passes
+
+## Open questions
+
+Each unanswered item is a `Needs CF` YouTrack task. Do not guess. See `NEEDS-CF.md`.
+
+- [ ] Rename repo to `-mvp` or keep name? → NEEDS-CF.md Q1
+- [ ] Does MenuBarBuddy ship non-production builds that need a DEV/TEST icon frame (REQ-007)? → Q2

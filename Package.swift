@@ -18,6 +18,11 @@ let package = Package(
             name: "MenuBarBuddy",
             dependencies: ["HotKey", "ExceptionShield"],
             path: "Sources/MenuBarBuddy"
+        ),
+        .testTarget(
+            name: "MenuBarBuddyTests",
+            dependencies: ["MenuBarBuddy"],
+            path: "Tests/MenuBarBuddyTests"
         )
     ]
 )
