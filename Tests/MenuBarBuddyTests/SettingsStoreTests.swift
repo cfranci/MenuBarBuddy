@@ -67,7 +67,6 @@ final class SettingsStoreTests: XCTestCase {
 
     // REQ-008#9e24
     func testSuiteRunsUnderSwiftTest() {
-        XCTAssertNotNil(SettingsStore.self)
         XCTAssertEqual(SettingsStore.nextBundleID(after: "x.v1"), "x.v2")
     }
 

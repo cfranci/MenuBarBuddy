@@ -21,7 +21,7 @@ final class CollapseModelsTests: XCTestCase {
         XCTAssertEqual(c.redComponent, 1.0, accuracy: 0.01)
         XCTAssertEqual(c.greenComponent, 128.0 / 255, accuracy: 0.01)
         XCTAssertEqual(c.blueComponent, 0.0, accuracy: 0.01)
-        XCTAssertNotNil(NSColor(hexString: "00FF00"))
+        XCTAssertEqual(NSColor(hexString: "00FF00")?.usingColorSpace(.deviceRGB)?.greenComponent ?? 0, 1.0, accuracy: 0.01)
         XCTAssertNil(NSColor(hexString: "#12345"))
         XCTAssertNil(NSColor(hexString: "#GGGGGG"))
     }
