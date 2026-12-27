@@ -6,3 +6,4 @@
 4. **Manual regression pass for the AppDelegate split.** Round 2 split `AppDelegate.swift` into 11 extension files (build and tests green, behavior unverified at runtime). Needs a real run: collapse/expand, settings window, hotkey.
 5. **Post the drafted GitHub issue.** Draft at `/tmp/MenuBarBuddy-cf-flow-issue.md`. Nothing posted.
 6. **Dirty main checkout.** `AppDelegate.swift` has an uncommitted change in `/Users/cf/Projects/MenuBarBuddy`. Left untouched; decide whether to keep it.
+7. **CI workflow.** `.github/workflows/ci.yml` (macos-15, `swift build` + `swift test`) is committed but unpushed and never run on GitHub. Confirm the runner image and that Actions minutes are OK when you push.

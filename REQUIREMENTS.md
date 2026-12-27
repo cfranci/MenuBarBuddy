@@ -67,6 +67,10 @@ One line each (the check hashes the line). Never reuse or renumber an ID; mark `
 - REQ-006 [active] Given a bundle ID of .vN with N above 3 When previous bundle IDs are listed Then they run from v(N-1) down to v3 and end with com.menubarbuddy.app
 - REQ-007 [active] Given any non-production build of the app or an account icon When the icon is rendered or published Then a visible DEV or TEST border frame is overlaid on it, and an unframed icon means production
 - REQ-008 [active] Given the package When swift test runs Then the MenuBarBuddyTests target builds and passes
+- REQ-009 [active] Given the three DotSpeed options When their multipliers are read Then slow is 0.5, normal is 1.0 and fast is 2.0
+- REQ-010 [active] Given the default collapse groups When they are listed Then there are three, named Purple, Green and Red in that order
+- REQ-011 [active] Given a #RRGGBB or RRGGBB hex string When an NSColor is built from it Then its components match, and a malformed string yields nil
+- REQ-012 [active] Given any saved DotStyle, DotMotion or DotSpeed raw value When it is decoded Then it round-trips to the same case and has a non-empty title
 
 ## Open questions
 

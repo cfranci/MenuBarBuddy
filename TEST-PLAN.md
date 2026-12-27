@@ -14,6 +14,12 @@ Tier: MVP. One line per REQ. Tokens from `flow trace --token`.
 - REQ-007#a432 | production unframed | unit | `IconFrameTests::testProductionIconIsReturnedUnframed`
 - REQ-007#a432 | environment resolution | unit | `IconFrameTests::testEnvironmentResolutionDefaultsToProductionInReleaseBuilds`
 
+- REQ-009#a031 | DotSpeed multipliers | unit | `CollapseModelsTests::testDotSpeedMultipliers`
+- REQ-010#6a9e | default groups | unit | `CollapseModelsTests::testDefaultCollapseGroups`
+- REQ-011#b272 | hex parse | unit | `CollapseModelsTests::testHexColorParsing`
+- REQ-011#b272 | hex round trip | unit | `CollapseModelsTests::testHexStringRoundTrip`
+- REQ-012#a71c | raw values stable | unit | `CollapseModelsTests::testPersistedRawValuesRoundTripWithTitles`
+
 - [ ] `flow check` trace clean: no ORPHAN, STALE, SUPERSEDED
 - [ ] Stale or removed requirements: none this round
 - [ ] Manual (permissions/hardware): menu bar collapse and Accessibility behavior is not covered; verify by hand with a real build
