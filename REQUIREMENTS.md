@@ -71,6 +71,9 @@ One line each (the check hashes the line). Never reuse or renumber an ID; mark `
 - REQ-010 [active] Given the default collapse groups When they are listed Then there are three, named Purple, Green and Red in that order
 - REQ-011 [active] Given a #RRGGBB or RRGGBB hex string When an NSColor is built from it Then its components match, and a malformed string yields nil
 - REQ-012 [active] Given any saved DotStyle, DotMotion or DotSpeed raw value When it is decoded Then it round-trips to the same case and has a non-empty title
+- REQ-013 [active] Given a DEV or TEST framed icon When its size is read Then it equals the base icon size and it is a different image from the base
+- REQ-014 [active] Given legacy settings migration has already run When SettingsStore initializes with migration enabled Then no legacy value overwrites the current defaults and the migrated flag stays set
+- REQ-015 [active] Given the AppDelegate split When the original pre-split source is compared with the split files Then no original line is missing
 
 ## Open questions
 

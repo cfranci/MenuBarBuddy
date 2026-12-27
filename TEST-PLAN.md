@@ -20,7 +20,12 @@ Tier: MVP. One line per REQ. Tokens from `flow trace --token`.
 - REQ-011#b272 | hex round trip | unit | `CollapseModelsTests::testHexStringRoundTrip`
 - REQ-012#a71c | raw values stable | unit | `CollapseModelsTests::testPersistedRawValuesRoundTripWithTitles`
 
+- REQ-013#b0d2 | framed icon size/diff | unit | `IconFrameTests::testFramedIconKeepsSizeAndDiffersFromBase`
+- REQ-014#02a2 | migration guard | unit | `SettingsStoreTests::testMigrationAlreadyDoneLeavesDefaultsAlone`
+- REQ-015#6624 | split lost no code | script | `python3 scripts/verify-appdelegate-split.py` (run from repo root; needs commit 7aaa214 in history)
+
 - [ ] `flow check` trace clean: no ORPHAN, STALE, SUPERSEDED
 - [ ] Stale or removed requirements: none this round
+- [ ] Runtime: live launch deliberately NOT run in Round 4 (CF's installed MenuBarBuddy is running; a second instance would add status items to the live menu bar). Equivalence verified by REQ-015 instead; live check is Needs CF.
 - [ ] Manual (permissions/hardware): menu bar collapse and Accessibility behavior is not covered; verify by hand with a real build
 - [ ] Manual: run a debug build (`swift run`) and eyeball the DEV-framed icon in the Settings window/Dock; release build icon must be unframed

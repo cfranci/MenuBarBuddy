@@ -52,4 +52,18 @@ final class IconFrameTests: XCTestCase {
         XCTAssertEqual(AppEnvironment.resolve(environment: ["MBB_ENV": "dev"], infoPlist: ["MBBEnvironment": "test"], isDebugBuild: false), .dev)
         XCTAssertEqual(AppEnvironment.resolve(environment: ["MBB_ENV": "bogus"], infoPlist: nil, isDebugBuild: false), .production)
     }
+
+    // REQ-013#b0d2
+    func testFramedIconKeepsSizeAndDiffersFromBase() {
+        let base = IconFrame.baseIcon(size: 200)
+        for env in [AppEnvironment.dev, .test] {
+            let framed = IconFrame.framed(base, for: env)
+            XCTAssertEqual(framed.size, base.size)
+            XCTAssertFalse(framed === base)
+            // bottom-center label pill area is recolored to the frame color
+            let pill = IconFrame.pixel(of: framed, fx: 0.5, fy: 0.88)
+            let orig = IconFrame.pixel(of: base, fx: 0.5, fy: 0.88)
+            XCTAssertNotEqual(pill?.redComponent, orig?.redComponent)
+        }
+    }
 }

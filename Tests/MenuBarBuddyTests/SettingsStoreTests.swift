@@ -70,4 +70,13 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertNotNil(SettingsStore.self)
         XCTAssertEqual(SettingsStore.nextBundleID(after: "x.v1"), "x.v2")
     }
+
+    // REQ-014#02a2
+    func testMigrationAlreadyDoneLeavesDefaultsAlone() {
+        defaults.set(true, forKey: "MenuBarBuddy.migratedSettings")
+        let store = SettingsStore(defaults: defaults, migrateLegacySettings: true)
+        XCTAssertEqual(store.selectedEmoji, "📁")
+        XCTAssertEqual(store.pushMultiplier, 1)
+        XCTAssertTrue(defaults.bool(forKey: "MenuBarBuddy.migratedSettings"))
+    }
 }
