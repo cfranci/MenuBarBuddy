@@ -24,6 +24,9 @@ Tier: MVP. One line per REQ. Tokens from `flow trace --token`.
 - REQ-014#02a2 | migration guard | unit | `SettingsStoreTests::testMigrationAlreadyDoneLeavesDefaultsAlone`
 - REQ-015#6624 | split lost no code | script | `python3 scripts/verify-appdelegate-split.py` (run from repo root; needs commit 7aaa214 in history)
 
+- REQ-016#e0f9 | dot image | unit | `IconDrawingTests::testDotImageHasColorAtCenterAndTransparentCorners`
+- REQ-017#330a | separator images | unit | `IconDrawingTests::testSeparatorImageSizes`
+
 - [ ] `flow check` trace clean: no ORPHAN, STALE, SUPERSEDED
 - [ ] Stale or removed requirements: none this round
 - [ ] Runtime: live launch deliberately NOT run in Round 4 (CF's installed MenuBarBuddy is running; a second instance would add status items to the live menu bar). Equivalence verified by REQ-015 instead; live check is Needs CF.

@@ -74,6 +74,8 @@ One line each (the check hashes the line). Never reuse or renumber an ID; mark `
 - REQ-013 [active] Given a DEV or TEST framed icon When its size is read Then it equals the base icon size and it is a different image from the base
 - REQ-014 [active] Given legacy settings migration has already run When SettingsStore initializes with migration enabled Then no legacy value overwrites the current defaults and the migrated flag stays set
 - REQ-015 [active] Given the AppDelegate split When the original pre-split source is compared with the split files Then no original line is missing
+- REQ-016 [active] Given a color When the menu bar dot image is drawn Then it is an 18pt non-template image with the color at its center and transparent corners
+- REQ-017 [active] Given a color When the separator images are drawn Then the single separator is 6pt wide, the double separator is 10pt wide, both 18pt tall and non-template
 
 ## Open questions
 
